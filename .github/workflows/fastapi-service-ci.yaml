@@ -1,0 +1,17 @@
+name: FastAPI service CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fastapi:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/python-ci.yaml@72ab4d47f7174a1b5b267514ab9a3701de855110
+    with:
+      working-directory: fastapi-service
+      python-version: "3.12"
+      uv-version: latest-known
